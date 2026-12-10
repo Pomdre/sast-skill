@@ -1,0 +1,9 @@
+# Local demo project used for testing; not part of the skill
+/smoke-test/
+
+# Output of running the skill on this repository (root only, not skills/sast/)
+/sast/
+
+__pycache__/
+.DS_Store
+Thumbs.db
