@@ -34,16 +34,16 @@ It works in Claude Code and opencode. No third-party scanners are needed; the mo
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/<you>/<repo>.git
-cd <repo>
+git clone https://github.com/Pomdre/sast-skill.git
+cd sast-skill
 .\install.ps1
 ```
 
 ### macOS / Linux
 
 ```sh
-git clone https://github.com/<you>/<repo>.git
-cd <repo>
+git clone https://github.com/Pomdre/sast-skill.git
+cd sast-skill
 ./install.sh
 ```
 
