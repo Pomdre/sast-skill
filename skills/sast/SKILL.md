@@ -2,7 +2,7 @@
 name: sast
 description: >-
   Run a full static application security testing (SAST) cycle on a codebase:
-  scan with 14 vulnerability checks, prioritize the findings, fix them, and
+  scan with 19 vulnerability checks, prioritize the findings, fix them, and
   rescan to verify the fixes. Writes results to a sast/ folder in the project
   with one dated log per run date. Use when asked to run a vulnerability scan,
   security scan or SAST, to find and fix vulnerabilities, or to security-audit
@@ -27,7 +27,7 @@ Read these from the user's request. Anything not given uses the default.
 |---|---|
 | `economy` / `thorough` | Model profile (see below). Default: `balanced`. |
 | `scan-only` | Stop after prioritizing. No fixes, no retest. |
-| check names (`sqli`, `xss`, ...) | Run only these checks. Default: all 14. |
+| check names (`sqli`, `xss`, ...) | Run only these checks. Default: all 19. |
 | a folder path | Use it as the project root. |
 
 ## Models per task
@@ -87,6 +87,11 @@ The checks write the loose files in `sast/`. You create the `logs/` and `runs/` 
 | businesslogic | `checks/sast-businesslogic.md` | `sast/businesslogic-results.md` |
 | graphql | `checks/sast-graphql.md` | `sast/graphql-results.md` |
 | hardcodedsecrets | `checks/sast-hardcodedsecrets.md` | `sast/hardcodedsecrets-results.md` |
+| csrf | `checks/sast-csrf.md` | `sast/csrf-results.md` |
+| openredirect | `checks/sast-openredirect.md` | `sast/openredirect-results.md` |
+| massassignment | `checks/sast-massassignment.md` | `sast/massassignment-results.md` |
+| nosqli | `checks/sast-nosqli.md` | `sast/nosqli-results.md` |
+| cryptoconfig | `checks/sast-cryptoconfig.md` | `sast/cryptoconfig-results.md` |
 
 Intermediate files a check may leave behind: `sast/<check>-recon.md`, `sast/<check>-batch-*.md`, `sast/businesslogic-threats.md`.
 
@@ -185,7 +190,7 @@ If there are no findings to fix, or the option is `scan-only`, go to Step 6.
 
 ## Step 4: Retest
 
-1. Choose the checks to re-run: every check that had a finding marked **fix**, plus any check whose area the fixes touched (for example `missingauth` and `idor` after adding an authorization check).
+1. Choose the checks to re-run: every check that had a finding marked **fix**, plus any check whose area the fixes touched (for example `missingauth` and `idor` after adding an authorization check). Related pairs to re-run together: `massassignment` with `idor` and `businesslogic`; `csrf` with `jwt`, `missingauth` and `cryptoconfig` (cookie flags); `nosqli` with `sqli` and `graphql`; `openredirect` with `ssrf`.
 2. Delete the loose results files of those checks and `sast/final-report.md`. They are already in the snapshot. Keep `architecture.md` unless the fixes changed routing or authentication structure.
 3. Run Step 1b for those checks with the **retest** model, then 1c, then snapshot to the next `scan-N` (1d). Add this line to each retest prompt: "`architecture.md` was written before recent code changes, so trust the current source code over it where they differ."
 4. Compare with the previous scan and set a status on every finding: **Fixed** (gone), **Still vulnerable** (reported again), or **New** (not seen before; give it a new ID).
@@ -262,4 +267,4 @@ Leave out the Fixes and retest sections in a scan-only run or when nothing was f
 
 ## Source
 
-The check files come from https://github.com/utkusen/sast-skills (commit `3a5bf8f`), licence in `checks/LICENSE`. To update them, replace the files in `checks/` with the upstream `SKILL.md` files, renamed to `sast-<name>.md`. `sast-report.md` has local additions for hardcoded secrets.
+The check files come from https://github.com/utkusen/sast-skills (commit `3a5bf8f`), licence in `checks/LICENSE`. To update them, replace the files in `checks/` with the upstream `SKILL.md` files, renamed to `sast-<name>.md`. `sast-report.md` has local additions for hardcoded secrets and the five checks below. `sast-csrf.md`, `sast-openredirect.md`, `sast-massassignment.md`, `sast-nosqli.md` and `sast-cryptoconfig.md` are original to this repository and follow the upstream format; keep them when updating from upstream.

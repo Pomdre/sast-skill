@@ -2,7 +2,7 @@
 
 An agent skill that runs a full static application security testing (SAST) cycle on a codebase from inside your coding assistant:
 
-1. **Scan** with 14 vulnerability checks.
+1. **Scan** with 19 vulnerability checks.
 2. **Prioritize** the findings by severity, exploitability and reachability.
 3. **Fix** them with minimal changes, backing up every file first.
 4. **Retest** to confirm each fix, with one more fix round if anything remains.
@@ -28,6 +28,11 @@ It works in Claude Code and opencode. No third-party scanners are needed; the mo
 | `graphql` | GraphQL injection |
 | `businesslogic` | Price manipulation, workflow bypass, race conditions |
 | `hardcodedsecrets` | API keys, tokens and passwords in public code |
+| `csrf` | Cross-site request forgery on state-changing routes |
+| `openredirect` | Redirects to attacker-controlled URLs, including OAuth `redirect_uri` |
+| `massassignment` | Request bodies that can set `role`, `is_admin`, owner or balance fields |
+| `nosqli` | NoSQL injection: MongoDB operators, `$where`, Redis/Elasticsearch query building |
+| `cryptoconfig` | Weak password hashing, insecure randomness, weak encryption, disabled TLS verification, permissive CORS, debug mode, cookie flags |
 
 ## Install
 
@@ -109,7 +114,7 @@ The reports describe how to exploit your code. Add `sast/` to the scanned projec
 
 ## Cost and limits
 
-- Each subagent reads its full instruction file plus your code. A test on a 50-line app used about 70,000 tokens per subagent; a full 14-check run starts at least 16 subagents before fixing and retesting, so expect over a million tokens.
+- Each subagent reads its full instruction file plus your code. A test on a 50-line app used about 70,000 tokens per subagent; a full 19-check run starts at least 21 subagents before fixing and retesting, so expect over a million tokens.
 - Your source code is sent to whichever model provider runs the agents.
 - Like any SAST tool it can miss issues and report false ones. Review every fix.
 
@@ -124,7 +129,7 @@ install.ps1, install.sh       installers
 
 ## Credits
 
-The check instructions in `skills/sast/checks/` come from [utkusen/sast-skills](https://github.com/utkusen/sast-skills) (MIT licence, commit `3a5bf8f`), with small additions to the report check for hardcoded secrets. The orchestrator, fix and retest loop, dated logging, model profiles and opencode agents are new in this repository.
+The check instructions in `skills/sast/checks/` come from [utkusen/sast-skills](https://github.com/utkusen/sast-skills) (MIT licence, commit `3a5bf8f`), with small additions to the report check for hardcoded secrets. The `csrf`, `openredirect`, `massassignment`, `nosqli` and `cryptoconfig` checks are new in this repository and follow the same format. The orchestrator, fix and retest loop, dated logging, model profiles and opencode agents are new in this repository.
 
 ## License
 

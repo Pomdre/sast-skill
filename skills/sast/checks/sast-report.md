@@ -53,6 +53,18 @@ Assign each finding a severity tier — **Critical**, **High**, **Medium**, or *
 | Business logic flaws (price manipulation, workflow bypass) | Medium |
 | Hardcoded secret in public code granting cloud, admin or payment access | High–Critical |
 | Hardcoded secret in public code with limited scope | Medium |
+| NoSQL operator injection on login or authentication queries | Critical |
+| NoSQL injection with data extraction or `$where`/script execution | High |
+| Mass assignment of role, admin, ownership or balance fields | High–Critical |
+| Mass assignment of non-sensitive fields | Medium |
+| CSRF on account-takeover actions (email/password change, payments) | High |
+| CSRF on other state-changing actions | Medium |
+| Open redirect in an OAuth/SSO or login flow (code or token leak) | Medium–High |
+| Open redirect elsewhere | Low–Medium |
+| Weak password hashing, insecure randomness for auth tokens, credentialed CORS with reflected origin | High |
+| Interactive debugger reachable in production (e.g. Werkzeug) | Critical |
+| Debug mode in production config, TLS verification disabled, weak/misused encryption | Medium–High |
+| Session cookies missing Secure / HttpOnly / SameSite | Low–Medium |
 | Information disclosure of non-sensitive data | Low |
 
 **Confidentiality as a tiebreaker**: When two findings share the same baseline severity, rank higher the one with greater confidentiality impact — i.e., the greater its potential to expose sensitive user data, credentials, or system internals.
@@ -80,6 +92,11 @@ Check which of these files exist in `sast/`:
 - `businesslogic-results.md`
 - `graphql-results.md`
 - `hardcodedsecrets-results.md`
+- `csrf-results.md`
+- `openredirect-results.md`
+- `massassignment-results.md`
+- `nosqli-results.md`
+- `cryptoconfig-results.md`
 
 Also read `sast/architecture.md` if it exists (use it for the project name and context when writing severity rationale).
 
@@ -201,6 +218,11 @@ Findings requiring manual review: N (see individual result files for details)
 | Business Logic | `sast/businesslogic-results.md` | Completed / Not run |
 | GraphQL injection | `sast/graphql-results.md` | Completed / Not run |
 | Hardcoded Secrets | `sast/hardcodedsecrets-results.md` | Completed / Not run |
+| CSRF | `sast/csrf-results.md` | Completed / Not run |
+| Open Redirect | `sast/openredirect-results.md` | Completed / Not run |
+| Mass Assignment | `sast/massassignment-results.md` | Completed / Not run |
+| NoSQL Injection | `sast/nosqli-results.md` | Completed / Not run |
+| Crypto & Config | `sast/cryptoconfig-results.md` | Completed / Not run |
 ```
 
 ---
